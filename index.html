@@ -1,0 +1,3672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Script do MathJax no <head> -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    
+    <title>Nivelamento - Matemática Para Engenharia Nivel 1 - Unidade 2</title>
+
+    <style>
+         /* Global styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .titulo-programa {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            color: #003974;
+            font-weight: lighter;
+        }
+
+        .titulo-materia {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 133px;
+            color: #003974;
+            font-weight: lighter;
+        }
+
+        .subtitulo-professor {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 59px;
+            color: #0058B4;
+            font-weight: lighter;
+        }
+
+        .titulo-unidade {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 60px;
+        }
+
+        .titulo-saiba-mais {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 70px;
+        }
+        /* Estilização de Bebas Neue FIM */
+
+
+        /* Estilização de Roboto INICIO */
+        .peso-1 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 45px;
+        }
+
+        .texto {
+            font-family: 'Roboto', sans-serif;
+            font-size: 35px;
+        }
+
+        .sub-texto {
+            font-family: 'Roboto', sans-serif;
+            font-size: 25px;
+        }
+
+        .titulo-box {
+            font-family: 'Roboto', sans-serif;
+            font-size: 32px;
+        }
+
+        .fonte {
+            font-family: 'Roboto', sans-serif;
+            font-size: 25px;
+        }
+
+        .citacao {
+            font-family: 'Roboto', sans-serif;
+            font-size: 30px;
+            font-style: italic;
+        }
+        /* Estilização de Roboto FIM */
+
+        /* Navbar styles INICIO */
+        .navbar {
+            background-color: #9F43BE;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            position: -webkit-sticky; /* Para navegadores antigos */
+            position: sticky; /* Para manter no topo durante o scroll */
+            top: 0; /* Faz com que a navbar fique no topo */
+            z-index: 10; /* Garante que o menu fique acima de outros elementos */
+            transition: background-color 0.3s ease; /* Transição suave para o efeito */
+        }
+
+        .navbar .logo img {
+            height: 50px;/* Ajuste conforme necessário */
+            width: auto;
+        }
+
+        .navbar .menu-toggle {
+            cursor: pointer;
+            font-size: 1.5em;
+            display: block;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: none;
+            flex-direction: column;
+            background-color: #9f43be;
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 200px;
+            height: auto;
+            border-radius: 5px;
+            z-index: 10; /* Garante que o menu esteja acima de outros elementos */
+        }
+
+        .navbar ul.show {
+            display: flex;
+        }
+
+        .navbar ul li {
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .navbar ul li a:hover {
+            color: #003974; /* Cor ao passar o mouse */
+        }
+        .navbar .menu-toggle i:last-child {
+            display: none; /* Esconde o ícone de fechar inicialmente */
+        }
+        
+
+         /* Navbar styles FIM */
+
+        /* Titulo styles INICIO */
+        .titulo-intro {
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .titulo-intro h1 {
+            margin: 0;
+            padding: 15px;
+        }
+        /* Titulo styles FIM */
+
+        /* Estilo da Capa do Livro INICIO*/
+        .capa-livro {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden; /* Para evitar que o pseudoelemento saia do container */
+            border-top: 3px solid #003974;
+            border-bottom: 3px solid #003974;
+        }
+
+        .capa-livro::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://res.cloudinary.com/di4ria1pf/image/upload/v1760076113/IMAGEM_CAPA_pq45xy.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.40; /* Controle da opacidade */
+            z-index: -1; /* Coloca o background atrás do conteúdo */
+        }
+
+        
+
+        .capa-livro .conteudo-capa {
+            text-align: center;
+            color: white;
+            padding: 20px; /* Espaço interno para o texto */
+        }
+
+        .capa-livro .titulo-materia {
+            font-size: 70px;
+            font-family: 'Bebas Neue', cursive;
+            margin: 0;
+        }
+
+        .capa-livro .subtitulo-professor {
+            font-size: 40px;
+            font-family: 'Bebas Neue', cursive;
+            margin: 10px 0 0;
+        }
+        /* Estilo da Capa do Livro FIM*/
+
+        /* Barra Superior */
+        .barra-superior {
+            background-color: #015A42; /* Cor verde escuro */
+            width: 100%;
+            padding: 15px 15px;
+            text-align: center;
+            box-sizing: border-box; /* Inclui padding e bordas no cálculo da largura */
+            overflow-x: hidden; /* Previne rolagem horizontal */
+        }
+
+        .barra-superior .titulo-barra {
+            font-family: 'Bebas Neue', cursive;
+            color: #FFF; /* Cor branca */
+            font-size: 50px;
+            font-weight: lighter;
+            margin: 0;
+        }
+
+        /* Conteúdo da Introdução */
+        .introducao {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            overflow-x: hidden; /* Impede rolagem horizontal */
+        }
+        
+        .introducao .titulo-introducao {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            font-weight: lighter;
+            color: #015A42; /* Cor verde */
+            margin: 10px auto 10px auto;
+        }
+
+        .introducao .caixa-texto {
+            width: 100%;
+            background-color: #E2F4EB; /* Verde mais claro */
+            padding: 64px 0;
+        }
+                /* Conteúdo centralizado dentro da faixa */
+        .introducao .conteudo-centralizado {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Parágrafos da introdução */
+        .introducao .conteudo-centralizado p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 19px;
+            line-height: 1.6;
+            text-align: justify;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVIDADE SEÇÕES ACIMA*/
+        /* Capa do Livro - Responsividade */
+        @media (max-width: 768px) {
+            .capa-livro {
+                height: 70vh; /* Reduz a altura da capa */
+            }
+            .capa-livro::before {
+                background-position: center center; /* centraliza melhor no mobile */
+            }
+            .capa-livro .titulo-materia {
+                font-size: 40px; /* Reduz o tamanho do título */
+            }
+
+            .capa-livro .subtitulo-professor {
+                font-size: 24px; /* Reduz o tamanho do subtítulo */
+            }
+            .capa-livro .titulo-programa {
+                font-size: 18px;
+            }
+            .capa-livro .conteudo-capa {
+                padding: 15px; /* Ajusta o padding para telas menores */
+            }
+        }   
+            /* Seção Introdução - Responsividade */
+        @media (max-width: 768px) {
+            .barra-superior {
+                padding: 10px; /* Reduz o padding da barra */
+            }
+
+            .barra-superior .titulo-barra {
+                font-size: 1.6rem;
+                max-width: 800px;
+                margin: 10px 0;
+                padding: 0 30px;
+                text-align: left;
+            }
+
+            .introducao .titulo-introducao {
+                font-size: 2.8rem; /* Reduz o tamanho do título da introdução */
+                margin-top: 20px; /* Ajusta o espaçamento superior */
+            }
+
+            .introducao .caixa-texto {
+                padding: 20px; /* Reduz o padding da caixa de texto */
+                width: 100%; /* Ajusta a largura da caixa */
+            }
+
+            .introducao .caixa-texto p {
+                font-size: 1rem; /* Reduz o tamanho do texto */
+                line-height: 1.4;
+                margin-bottom: 10px; /* Ajusta a margem entre os parágrafos */
+            }
+            .introducao .conteudo-centralizado {
+                max-width: 800px;
+                margin: 10px 0;
+                padding: 0 40px;
+            }
+        }
+        /* Responsividade para o título da seção de Programa */
+        @media (max-width: 768px) {
+            .titulo-programa {
+                font-size: 50px; /* Ajuste do tamanho do título */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-programa {
+                font-size: 35px; /* Ajuste para telas muito pequenas */
+            }
+        }
+        /* Estilo base da seção */
+        .secao1 .conteudo-secao {
+            width: 100% !important;
+            padding: 64px 0 !important; /* padding vertical conforme solicitado */
+            box-sizing: border-box !important;
+        }
+        .secao1 .acordeon-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .secao1 .tabs-section {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        /* Estilo base da seção */
+        .secao1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #9f43be11;
+            padding: 20px;
+        }
+        .secao1 .outer-container-alt {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+       }
+        /* Imagem de topo */
+        .secao1 .imagem-topo {
+            width: 100%;
+            height: auto;
+            max-height: 290px; /* ajuste essa altura conforme necessário */
+            object-fit: cover; /* garante que a imagem preencha sem distorcer */
+            display: block;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF;
+        }
+
+        /* Faixa verde */
+        .secao1 .faixa-verde {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .secao1 .faixa-verde .titulo-secao {
+            font-size: 25px !important;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        .secao1 .titulo-verde {
+            font-size: 20px;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        /* Parágrafo padrão */
+        .secao1 p {
+            font-size: 19px;
+            text-align: justify;
+            line-height: 1.6;
+            color: #333;
+            margin: 10px auto;
+            width: 90%;
+            max-width: 800px;    
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .secao1 .faixa-verde .titulo-secao {
+                font-size: 20px;
+            }
+
+            .secao1 p {
+                font-size: 1rem;
+            }
+            .secao1 .imagem-topo {
+                max-height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .secao1 .faixa-verde .titulo-secao {
+                font-size: 20px;
+            }
+
+            .secao1 p {
+                font-size: 0.95rem;
+            }
+        }
+        /* Estilo base da seção */
+        .secao2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #fff;
+        }
+        .secao2 .conteudo-secao {
+            width: 100%;
+            padding: 64px 0;
+            box-sizing: border-box;
+        }
+        .secao2 .acordeon-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 10px auto;
+        }
+       .secao2 .outer-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+       }
+        /* Imagem de topo */
+        .secao2 .imagem-topo {
+            width: 100%;
+            height: auto;
+            max-height: 290px; /* ajuste essa altura conforme necessário */
+            object-fit: cover; /* garante que a imagem preencha sem distorcer */
+            display: block;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF;
+        }
+
+        /* Faixa verde */
+        .secao2 .faixa-verde {
+            width: 100%;
+            background-color: #fff;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .secao2 .faixa-verde .titulo-secao {
+            font-size: 25px !important;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 100%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        .secao2 .titulo-verde {
+            font-size: 20px;
+            font-family: 'Roboto', sans-serif;
+            color: #3a95a6; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        /* Parágrafo padrão */
+        .secao2 p {
+            font-size: 19px;
+            font-family: 'Roboto', sans-serif;
+            text-align: justify;
+            line-height: 1.6;
+            color: #333;
+            margin: 10px auto;
+            width: 90%;
+            max-width: 800px;
+                 
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .secao2 .faixa-verde .titulo-secao {
+                font-size: 30px;
+            }
+
+            .secao2 p {
+                font-size: 1rem;
+            }
+            .secao2 .imagem-topo {
+                max-height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .secao2 .faixa-verde .titulo-secao {
+                font-size: 24px;
+            }
+
+            .secao2 p {
+                font-size: 0.95rem;
+            }
+        }
+        /* Parágrafo com recuo interno */
+            .paragrafo-recuo {
+                font-size: 19px;
+                text-align: justify;
+                line-height: 1.6;
+                color: #333;
+                margin: 20px auto;
+                width: 90%;
+                max-width: 800px;
+                font-family: 'Roboto', sans-serif;
+                padding-left: 40px; /* recuo uniforme */
+                text-indent: 0; /* remove indentação da primeira linha */
+            }
+
+            /* Responsivo */
+            @media (max-width: 768px) {
+                .paragrafo-recuo {
+                    font-size: 1rem;
+                    text-indent: 25px;
+                    padding-left: 10px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .paragrafo-recuo {
+                    font-size: 0.95rem;
+                    text-indent: 20px;
+                    padding-left: 8px;
+                }
+            }
+        /* === Bloco de Figura (sem slider) === */
+        .bloco-figura {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+           --cor-borda: #9F43BE; /* Cor padrão (roxo, por exemplo) */
+            border: 2px solid var(--cor-borda);
+            background-color: #fff;
+            border-radius: 10px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+                /* Tema verde (usa variável CSS) */
+        .tema-usfverde {
+            --cor-borda: #015A42; /* Verde médio */
+        }
+
+                /* Apenas para o bloco da Figura 20 */
+        .bloco-figura.figura-20 {
+            border: 2px solid #015A42;
+        }
+        /* Título */
+        .bloco-figura .titulo-figura {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: normal; /* remove o negrito */
+            font-style: normal;  /* caso também queira evitar itálico */
+        }
+        .bloco-figura .figura::after {
+            content: " "; /* espaço */
+            white-space: pre; /* garante que o espaço seja preservado */
+        }
+        .bloco-figura .titulo-figura .figura {
+            color: #015A42; /* verde padrão */
+        }
+
+        /* Imagem centralizada */
+        .bloco-figura .figura-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .bloco-figura .figura-container img {
+            max-width: 90%;
+            height: auto;
+        }
+
+        /* Fonte */
+        .bloco-figura .fonte-imagem {
+            font-size: 12px;
+            color: #555;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Descrição */
+        .bloco-figura .descricao-figura {
+            font-size: 14px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.5;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .bloco-figura {
+                padding: 15px;
+            }
+            .bloco-figura .titulo-figura {
+                font-size: 18px;
+            }
+            .bloco-figura .descricao-figura {
+                font-size: 13px;
+            }
+        }
+        /* === Bloco Horizontal === */
+        .bloco-figura-horizontal {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 2px solid #9F43BE;
+            background-color: #fff;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Título */
+        .bloco-figura-horizontal .titulo-figura {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: left;
+            font-weight: normal; /* remove o negrito */
+            font-style: normal;  /* caso também queira evitar itálico */
+        }
+        .bloco-figura-horizontal .figura::after {
+            content: " "; /* espaço */
+            white-space: pre; /* garante que o espaço seja preservado */
+        }
+        .bloco-figura-horizontal .titulo-figura .figura {
+            color: #015A42; /* verde padrão */
+        }
+
+        /* Layout horizontal */
+        .conteudo-horizontal {
+            display: flex;
+            align-items: center; /* centraliza verticalmente imagem e texto */
+            justify-content: center;
+            flex-wrap: wrap; /* quebra em telas menores */
+        }
+
+        /* Imagem */
+        .lado-imagem {
+            flex: 1 1 41%;
+            text-align: center !important;
+        }
+
+        .lado-imagem img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 8px;
+        }
+
+        /* Fonte abaixo da imagem */
+        .lado-imagem .fonte-imagem {
+            font-size: 10px !important;
+            color: #555;
+            text-align: justify !important;
+            margin-left: 5px;
+        }
+
+        /* Texto */
+        .lado-texto {
+            flex: 1 1 55%;
+        }
+
+        .lado-texto .paragrafo-figura {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.5;
+        }
+
+        .lado-texto .descricao-figura {
+            font-size: 14px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.5;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .conteudo-horizontal {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .lado-imagem, .lado-texto {
+                flex: 1 1 100%;
+                text-align: center;
+            }
+
+            .lado-imagem .fonte-imagem {
+                text-align: center;
+                margin-left: 0;
+            }
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: grab;
+            overflow: hidden;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* garante que se ajuste à tela inicialmente */
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+        }
+        .lightbox-hint {
+            position: absolute;
+            bottom: 20px;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.8;
+            font-family: sans-serif;
+            text-align: center;
+            animation: fadeOut 4s forwards; /* some sozinho */
+        }
+        .zoomable {
+            cursor: zoom-in; /* ícone de lupa ao passar o mouse */
+            transition: transform 0.2s ease;
+        }
+
+        .zoomable:hover {
+            transform: scale(1.02); /* leve efeito de destaque no hover */
+        }
+        @keyframes fadeOut {
+            0% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+                /* Animação suave */
+                @keyframes zoomIn {
+                    from { transform: scale(0.7); opacity: 0; }
+                    to { transform: scale(1); opacity: 1; }
+                }
+    
+
+        .tabs-container {
+            width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Abas */
+        .tab-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px auto;
+        }
+
+        .tab-button {
+            flex: 1;
+            background-color: #9F43BE;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .tab-button:not(:last-child) {
+            border-right: 2px solid white;
+        }
+
+        .tab-button:hover {
+            background-color: #b95cd5;
+        }
+
+        .tab-button.active {
+            background-color: white;
+            color: #9F43BE;
+            border: 2px solid #9F43BE;
+            font-weight: 700;
+        }
+
+        /* Conteúdo */
+        .tab-content {
+            border: 2px solid #9F43BE;
+            border-radius: 10px;
+            background-color: white;
+            padding: 40px;
+            display: none;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ===========================
+        🔹 Responsividade adicionada
+        =========================== */
+
+        /* Tablets */
+        @media (max-width: 768px) {
+            .tabs-container {
+                width: 94%;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            .tab-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .tab-button {
+                flex: 1 1 45%;
+                font-size: 14px;
+                padding: 8px 4px;
+                border-radius: 8px;
+            }
+
+            .tab-content {
+                padding: 25px;
+                font-size: 15px;
+            }
+        }
+
+        /* Celulares */
+        @media (max-width: 480px) {
+            .tabs-container {
+                width: 95%;
+                max-width: 360px;
+                margin: 0 auto;
+            }
+
+            .tab-buttons {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .tab-button {
+                flex: none;
+                width: 100%;
+                font-size: 14px;
+                padding: 10px;
+                border-radius: 8px;
+                border-right: none;
+            }
+
+            .tab-content {
+                padding: 18px;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        }
+                /* Tema verde exclusivo para esses tabs */
+        .tabs-container.tema-verde {
+            --tab-color-default: #015A42;
+            --tab-color-active: #01332d;
+            --tab-color-hover: #017155;
+            --tab-text-color: #ffffff;
+            --tab-border-color: #015A42;
+        }
+
+        /* Aplica as variáveis apenas dentro do tema */
+        .tabs-container.tema-verde .tab-button {
+            background-color: var(--tab-color-default);
+            color: var(--tab-text-color);
+        }
+
+        .tabs-container.tema-verde .tab-button:hover {
+            background-color: var(--tab-color-hover);
+        }
+
+        .tabs-container.tema-verde .tab-button.active {
+            background-color: white;
+            color: var(--tab-color-default);
+            border-bottom: none;
+                border: 2px solid;
+        }
+
+        .tabs-container.tema-verde .tab-content {
+            border: 2px solid var(--tab-border-color);
+        }
+
+         /* Acordeon styles */
+        .acordeon-container {
+            margin-top: 20px;
+            width: 90%; /* Ajuste de largura */
+            max-width: 800px; /* Limite máximo */
+        }
+
+        .acordeon {
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .acordeon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #015A42;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .acordeon-headerb {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #134969;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-headerc {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #9F43BE;
+            color: #FFF;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-headerd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #134969; /* exemplo: laranja suave */
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-content {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #015A42;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentb {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #134969;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentc {
+            display: none;
+            border-radius: 5px;
+            background-color: #FFF;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #9F43BE;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentd {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; 
+            border: 2px solid #134969; /* mesma cor da header para consistência */
+            border-radius: 0 0 10px 10px; 
+        }
+
+        .acordeon-content p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentb p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentc p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentc h4 {
+            text-align: center;
+
+        }
+        .acordeon-contentd p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .tituloacordeonverde{
+            color: #015A42;
+        }
+            /* Estilo do ícone da seta */
+        .acordeon-icon {
+            font-size: 40px;
+            transition: transform 0.3s ease; /* Para rotação suave */
+        }
+            
+            /* Rotação da seta para cima */
+        .acordeon-header.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+        /* Rotação da seta para cima */
+        .acordeon-headerb.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+        /* Rotação da seta para cima */
+        .acordeon-headerc.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+                /* Ícone giratório */
+        .acordeon-headerd.active .acordeon-icon {
+            transform: rotate(180deg);
+        }
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .acordeon-header {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-content {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-content p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+            .acordeon-headerb {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentb {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentb p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+
+            .acordeon-headerc {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentc {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentc p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+            .acordeon-headerd {
+                font-size: 20px;
+                padding: 12px;
+            }
+
+            .acordeon-contentd {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .acordeon-contentd p {
+                margin: 15px;
+            }
+        }
+        /* Responsividade para telas menores ainda (480px) */
+        @media (max-width: 480px) {
+            .acordeon-header {
+                font-size: 14px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-content {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-content p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+            .acordeon-headerb {
+                font-size: 16px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentb {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentb p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+
+            .acordeon-headerc {
+                font-size: 14px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentc {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentc p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+            .acordeon-headerd {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+            .acordeon-contentd {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            .acordeon-contentd p {
+                margin: 10px;
+                font-size: 19px;
+            }
+        }
+        /* ======== AJUSTE DE RESPONSIVIDADE PARA ACORDEONS COM MATHJAX ======== */
+
+        /* Base: Desktop */
+        .acordeon-content p {
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            text-align: justify;
+            line-height: 1.8em;
+        }
+
+        .acordeon-content p mjx-container,
+        .acordeon-content p span {
+            max-width: 100%;
+            display: inline-block;
+            text-align: center;
+        }
+        /* ===== Responsividade ===== */
+        @media (max-width: 768px) {
+            .acordeon-container {
+                width: 95%;
+                margin: 0 auto;
+            }
+
+            .acordeon-content p {
+                font-size: 1rem !important;
+                line-height: 1.6em !important;
+                text-align: center;
+
+                /* ✅ Rolagem horizontal só no mobile */
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .acordeon-content p mjx-container {
+                font-size: 95% !important;
+                display: inline-block;
+                overflow-x: auto;
+                max-width: 100%;
+            }
+
+            /* ✅ Scrollbar discreta no mobile */
+            .acordeon-content p::-webkit-scrollbar {
+                height: 6px;
+            }
+            .acordeon-content p::-webkit-scrollbar-thumb {
+                background: #b87cd9;
+                border-radius: 10px;
+            }
+            .acordeon-content p::-webkit-scrollbar-track {
+                background: transparent;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .acordeon-content p {
+                font-size: 0.95rem !important;
+                padding: 0 5px;
+            }
+
+            .acordeon-content p mjx-container {
+                font-size: 90% !important;
+            }
+
+            .acordeon-content {
+                overflow-x: hidden;
+            }
+        }
+        /* ======== AJUSTE DE RESPONSIVIDADE PARA ACORDEONS COM MATHJAX (VERSÃO COLORIDA) ======== */
+
+        /* Base: Desktop */
+        .acordeon-contentc p {
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            text-align: justify;
+            line-height: 1.8em;
+        }
+
+        .acordeon-contentc p mjx-container,
+        .acordeon-contentc p span {
+            max-width: 100%;
+            display: inline-block;
+            text-align: center;
+        }
+
+        /* ===== Responsividade ===== */
+        @media (max-width: 768px) {
+            .acordeon-container {
+                width: 95%;
+                margin: 0 auto;
+            }
+
+            .acordeon-contentc p {
+                font-size: 1rem !important;
+                line-height: 1.6em !important;
+                text-align: center;
+
+                /* ✅ Rolagem horizontal só no mobile */
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .acordeon-contentc p mjx-container {
+                font-size: 95% !important;
+                display: inline-block;
+                overflow-x: auto;
+                max-width: 100%;
+            }
+
+            /* ✅ Scrollbar discreta no mobile */
+            .acordeon-contentc p::-webkit-scrollbar {
+                height: 6px;
+            }
+            .acordeon-contentc p::-webkit-scrollbar-thumb {
+                background: #b87cd9;
+                border-radius: 10px;
+            }
+            .acordeon-contentc p::-webkit-scrollbar-track {
+                background: transparent;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .acordeon-contentc p {
+                font-size: 0.95rem !important;
+                padding: 0 5px;
+            }
+
+            .acordeon-contentc p mjx-container {
+                font-size: 90% !important;
+            }
+
+            .acordeon-contentc {
+                overflow-x: hidden;
+            }
+        }
+        
+            /* Container para centralizar a imagem */
+            .imagem-fracoes-container {
+                text-align: center;
+                margin: 20px 0;
+                padding: 0 10px;
+            }
+
+            /* Estilo da imagem */
+            .imagem-fracoes {
+                max-width: 100%;
+                height: auto;
+                display: inline-block;
+                border-radius: 8px;
+            }
+            /* Acordeon styles FIM */
+
+            .fatoracao-container {
+                text-align: center;
+                margin: 20px 0;
+            }
+
+            .fatoracao-bloco {
+                text-align: left;
+                line-height: 2em;
+                font-size: 1.1rem;
+                display: inline-block;
+                padding: 20px 40px;
+                border: 2px solid #015A42;
+                border-radius: 10px;
+                background-color: #FFF;
+                max-width: 90%;
+                box-sizing: border-box;
+                overflow-x: auto; /* garante que fórmulas longas não quebrem layout */
+            }
+
+            .fatoracao-exemplo {
+                margin-bottom: 35px;
+            }
+
+            .fatoracao-linha {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap; /* permite quebra da linha quando necessário */
+            }
+
+            .check {
+                font-size: 1.4rem;
+                color: #015A42;
+                margin-right: 8px;
+                font-weight: bold;
+            }
+
+            /* Alinhamento das fatorações */
+            .divisoes, .fatoracao-equacao {
+                font-family: 'Courier New', monospace;
+                white-space: pre;
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .divisoes {
+                position: relative;
+                padding-right: 25px;
+                text-align: right;
+            }
+
+            .divisoes::after {
+                content: "";
+                position: absolute;
+                right: 5px;
+                top: 0;
+                bottom: 1.2em; /* deixa um pequeno espaço para o topo da barra final */
+                width: 1.5px;
+                background-color: #000;
+            }
+
+            .fatoracao-equacao {
+                position: relative;
+                margin-left: 20px;
+                padding-left: 8px;
+                text-align: left;
+            }
+
+            /* Cria a barrinha superior ao lado direito */
+            .fatoracao-equacao::before {
+                content: "";
+                position: absolute;
+                top: -4px;
+                left: 0;
+                width: 22px;
+                height: 1.5px;
+                background-color: #000;
+            }
+            .fatoracao-img {
+                text-align: left;
+            }
+
+            .fatoracao-img img {
+                max-width: 90%;
+                height: auto;
+                border-radius: 8px;
+            }
+            /* ----------------------------- */
+            /* RESPONSIVIDADE */
+            /* ----------------------------- */
+            @media (max-width: 768px) {
+                .fatoracao-bloco {
+                    padding: 15px 20px;
+                    font-size: 1rem;
+                }
+                .fatoracao-img img {
+                    max-width: 100%;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .fatoracao-bloco {
+                    padding: 10px 15px;
+                    font-size: 0.95rem;
+                }
+                .check {
+                    font-size: 1.2rem;
+                }
+            }
+            .card-violeta {
+                background-color: #9F43BE;
+                color: #fff;
+                font-size: 1rem;
+                text-align: left; /* ou left, se preferir */
+                padding: 20px 20px;
+                border-radius: 15px;
+                max-width: 800px;
+                margin: 20px auto;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                line-height: 1.6;
+            }
+
+            .card-violeta p {
+                color: #fff !important;
+                font-size: 1rem;
+                font-weight: 400;
+            }
+            /* Responsividade */
+            @media (max-width: 768px) {
+                .card-violeta {
+                    font-size: 1.2rem;
+                    padding: 15px 20px;
+                    width: 85%;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .card-violeta {
+                    font-size: 1rem;
+                    padding: 12px 18px;
+                    border-radius: 10px;
+                    width: 80%;
+                }
+            }
+             /* TESTES */
+
+        .quadro-problema {
+            max-width: 800px;
+            width: 95%; /* adapta o quadro à tela menor */
+            margin: 20px auto;
+            border: 2px solid #015A42;
+            border-radius: 10px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .quadro-problema .topo {
+            background-color: #ffffff;
+            padding: 10px;
+            
+        }
+
+        .quadro-problema .resolucao {
+            background-color: #E2F4EB;
+            padding: 10px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .quadro-problema h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .quadro-problema p {
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .quadro-problema code {
+            background-color: #d9f0e1;
+            padding: 2px 4px;
+            border-radius: 20px;
+            font-family: monospace;
+        }
+        .figura-container-reduzida {
+            text-align: center; /* centraliza a imagem */
+            margin: 15px 0; /* espaço acima e abaixo da imagem */
+        }
+
+        .figura-container-reduzida img {
+            max-width: 50%; /* imagem ocupa a largura total no mobile */
+            height: auto; /* mantém proporção */
+            border-radius: 4px; /* opcional, suaviza bordas */
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .quadro-problema {
+                width: 90%;
+                font-size: 15px;
+            }
+            .quadro-problema .resolucao {
+        padding: 15px 14px; /* mais respiro lateral */
+        overflow-x: auto; /* permite rolagem horizontal se fórmula for muito longa */
+        -webkit-overflow-scrolling: touch;
+        border-radius: 0 0 10px 10px;
+    }
+
+            .quadro-problema p {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            .figura-container-reduzida img {
+                max-width: 100%; /* imagem se ajusta completamente */
+            }
+
+            .quadro-problema .resolucao {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quadro-problema {
+                width: 95%;
+                border-width: 1.5px;
+            }
+
+            .quadro-problema p {
+                font-size: 14px;
+            }
+
+            .figura-container-reduzida img {
+                max-width: 100%;
+            }
+        }
+        
+        .play-icon {
+            display: flex; /* Flexbox para centralizar o conteúdo */
+            justify-content: center;
+            align-items: center;
+            background-color: #015A42; /* Fundo verde */
+            color: #FFF; /* Ícone branco */
+            width: 90px; /* Largura do botão */
+            height: 55px; /* Altura do botão */
+            border-radius: 13px;
+            font-size: 40px; /* Tamanho do ícone */
+            cursor: pointer; /* Cursor de clique */
+            transition: transform 0.3s ease; /* Efeito de transição */
+        }
+
+        .play-icon:hover {
+            transform: scale(1.1); /* Aumenta levemente no hover */
+        }
+                /* Responsividade - Ajuste para telas menores */
+        @media (max-width: 768px) {
+            .play-icon {
+                width: 60px; /* Diminui a largura */
+                height: 40px; /* Diminui a altura */
+                font-size: 25px; /* Diminui o tamanho do ícone */
+            }
+        }
+        /* Modal - Oculto por padrão */
+        .video-modal {
+            display: none; /* Inicialmente o modal está oculto */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro transparente */
+            z-index: 1000; /* Garantir que o modal fique acima de outros conteúdos */
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Conteúdo do modal (onde ficará o vídeo) */
+        .video-content {
+            position: relative;
+            background-color: #015A42;
+            border-radius: 10px;
+            padding: 20px;
+        }
+         
+        /* Responsividade - Ajustes para dispositivos móveis */
+        @media (max-width: 768px) {
+            .video-content {
+                max-width: 100%; /* Maximize a largura do modal no mobile */
+                padding: 10px;
+            }
+
+            .video-content iframe {
+                width: 100%; /* O iframe ocupará toda a largura disponível */
+                height: 56.25vw; /* Isso mantém a proporção de 16:9 */
+                max-height: 80vh; /* Evita que o vídeo ultrapasse a tela */
+                border-radius: 10px;
+            }
+        }
+
+        /* Botão de fechar */
+        .close-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 40px;
+            color: #FFF;
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .close-btn:hover {
+            transform: scale(1.2); /* Aumenta levemente no hover */
+            color: #FF0000; /* Muda a cor para vermelho no hover */
+        }
+                /* Container */
+        .video-play-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        /* Botão circular */
+        .video-play-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #017A5A, #015A42); /* Gradiente verde */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            color: #FFF;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            font-size: 55px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        /* Efeito pulsante */
+        .video-play-btn::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid rgba(1,90,66,0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            70% { transform: scale(1.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .video-play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Texto abaixo */
+        .video-play-text {
+            margin-top: 10px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            color: #015A42;
+            font-weight: 600;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .video-play-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            .video-play-btn::after {
+                width: 85px;
+                height: 85px;
+            }
+
+            .video-play-text {
+                font-size: 14px;
+            }
+        }
+
+        .video-row {
+            display: flex;
+            justify-content: center; /* centraliza os vídeos */
+            gap: 50px; /* espaço entre os players */
+            flex-wrap: wrap; /* quebra para baixo em telas pequenas */
+            margin: 30px 0;
+        }
+
+        .video-row .video-play-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+         .download-section {
+                padding: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+            }
+            .download-btn {
+                background-color: #9F43BE;
+                color: white;
+                text-decoration: none;
+                font-size: 16px;
+                padding: 10px 15px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s ease;
+                font-weight: bold;
+                margin-top: 80px;
+            }
+
+            .download-btn i {
+                font-size: 18px;
+            }
+
+            .download-btn:hover {
+                background-color: #7D3598;
+            }
+                        /* ===== Seções de Conclusão e Referências ===== */
+        .conclusao, .referencias {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .conclusao {
+            background-color: #E2F4EB; /* fundo suave */
+        }
+
+        .referencias {
+            background-color: #FFF;
+            border-top: 3px solid #015A42;
+            border-bottom: 3px solid #015A42;
+        }
+
+        /* Títulos */
+        .titulo-conclusao, .titulo-referencias {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            font-weight: lighter;
+            color: #015A42;
+            margin: 10px auto 20px auto;
+            text-align: left; /* garante centralização em desktop */
+        }
+
+        /* Caixas de texto */
+        .conclusao .caixa-texto, 
+        .referencias .caixa-texto {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Parágrafos */
+        .conclusao .caixa-texto p,
+        .referencias .caixa-texto p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 19px;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* Cores de texto diferentes */
+        .conclusao .caixa-texto p {
+            color: #333;
+        }
+        .referencias .caixa-texto p {
+            color: #000;
+        }
+
+        /* Links em referências */
+        .referencias .caixa-texto a {
+            word-break: break-all;
+            color: #015A42;
+            text-decoration: underline;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .titulo-conclusao, .titulo-referencias {
+                font-size: 2rem;
+            }
+            .conclusao .caixa-texto p,
+            .referencias .caixa-texto p {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+            .conclusao .caixa-texto, 
+            .referencias .caixa-texto {
+                max-width: 95%;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-conclusao, .titulo-referencias {
+                font-size: 1.8rem;
+            }
+            .conclusao .caixa-texto, 
+            .referencias .caixa-texto {
+                max-width: 100%;
+                padding: 10px;
+            }
+        }
+
+        /* Estilização do rodapé */
+        .footer {
+            border-top: 3px solid #015A42; /* Borda superior */
+            background-color: #FFFFFF; /* Fundo branco */
+            text-align: center; /* Centralizar texto */
+            padding: 15px 0; /* Espaçamento interno */
+            box-sizing: border-box; /* Inclui padding nas dimensões */
+        }
+
+        .footer p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #015A42; /* Cor do texto */
+            margin: 0; /* Remove espaçamento externo */
+        }
+        /* Texto descritivo */
+        .footer .fonte-menor {
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            color: #555; /* Cor neutra */
+            line-height: 1.5; /* Espaçamento entre linhas */
+            display: block; /* Garante quebra para nova linha */
+            margin-top: 10px; /* Espaço entre o texto e o divisor */
+        }
+                /* Divisor */
+        .footer-divider {
+            border: none; /* Remove borda padrão */
+            height: 1px; /* Altura da linha */
+            background-color: #015A42; /* Cor da linha */
+            margin: 10px auto; /* Espaçamento vertical */
+            width: 80%; /* Define a largura do divisor */
+            opacity: 0.5; /* Reduz opacidade para suavizar */
+        }
+                /* Ajustes do rodapé para mobile */
+        @media (max-width: 480px) {
+            .footer p {
+                font-size: 15px; /* Ajusta o tamanho da fonte */
+            }
+            .footer .fonte-menor {
+                font-size: 12px; /* Reduz tamanho da fonte */
+                line-height: 1.4; /* Ajusta o espaçamento */
+            }
+            .footer-divider {
+                width: 100%; /* Ajusta largura do divisor no mobile */
+            }
+        }
+
+        .logo-final {
+            background-color: #b9e5a92c;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 3px solid #015A42;
+        }
+
+        .logo-final img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+        }
+        /* Nova seção com os títulos ocupando a tela inteira */
+        .ficha-titulos {
+            background-color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .ficha-titulos h2,
+        .ficha-titulos h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-weight: lighter;
+            font-size: 40px;
+            color: #0058B4;
+            margin: 10px 0;
+        }
+
+        /* Mantemos a ficha técnica como estava */
+        .ficha-tecnica {
+            background-color: #FFF;
+            padding: 60px 20px;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+        }
+
+        .ficha-tecnica p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 15px auto;
+            max-width: 700px;
+        }
+
+        .ficha-tecnica strong {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .paragraforeduzido {
+            font-size: 14px;
+        }
+
+        /* Container dos vídeos */
+        .container-videos {
+            border: 2px solid #015A42;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+                /* ======= RESPONSIVIDADE ======= */
+        @media (max-width: 768px) {
+            .container-videos {
+                width: 85%;
+                padding: 15px 10px; /* diminui o padding lateral */
+                gap: 20px;
+            }
+
+            .video-play-wrapper {
+                width: 85%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container-videos {
+                width: 85%;
+                padding: 12px 8px; /* mais respiro e proporção no mobile */
+                gap: 15px;
+                border-width: 1.5px;
+            }
+
+            .faixa-verde .titulo-secao {
+                font-size: 17px;
+                text-align: center;
+                margin: 0 auto;
+            }
+        }
+        .paragrafo-checklist {
+            color: #fff;
+            border-radius: 10px;
+            padding: 15px 25px;
+            margin: 20px 0;
+            max-width: 600px;
+            margin-left: 30px; /* recuo leve */
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .paragrafo-checklist .seta {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .paragrafo-numerado {
+            border-radius: 10px;
+            padding: 15px 25px;
+            margin: 20px 0;
+            max-width: 600px;
+            margin-left: 60px; /* recuo maior */
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .paragrafo-checklist, .paragrafo-numerado {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 95%;
+                font-size: 1rem;
+                padding: 12px 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .inline-ajuste {
+                font-size: 1rem !important;
+                padding: 12px 20px !important;
+                line-height: 1.7em !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .inline-ajuste {
+                font-size: 0.95rem !important;
+                padding: 10px 15px !important;
+                border-width: 1.5px !important;
+            }
+        }
+
+        /* ===== BLOCO REGRA DE SINAIS ===== */
+        .bloco-regra {
+            display: inline-block;
+            text-align: center;
+            line-height: 1.8em;
+            font-size: 1.1rem;
+            padding: 15px 25px;
+            border: 2px solid #9F43BE;
+            border-radius: 10px;
+            background-color: #FFF;
+            max-width: 90%;
+            margin: 20px auto;
+            word-wrap: break-word;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+            color: #000;
+        }
+
+        /* Centraliza o bloco dentro do parágrafo */
+        p.bloco-regra {
+            display: block;
+            text-align: center;
+        }
+
+        /* MathJax dentro do bloco */
+        .bloco-regra mjx-container {
+            display: inline-block;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* ===== Responsividade ===== */
+        @media (max-width: 768px) {
+            .bloco-regra {
+                font-size: 1rem;
+                line-height: 1.7em;
+                padding: 12px 18px;
+                max-width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bloco-regra {
+                font-size: 0.95rem;
+                padding: 10px 15px;
+                border-width: 1.5px;
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="https://drive.google.com/thumbnail?id=1iZTd5_tOqqVTFtrgbqdKazN1J1Yk-PuE" alt="Logo">
+        </div>
+        <div class="menu-toggle">
+            <i class="bx bx-menu"></i>
+            <i class="bx bx-x" style="display: none;"></i> <!-- Ícone de fechar menu -->
+        </div>
+        <ul>
+            <li><a href="#introducao">Introdução</a></li>
+            <li><a href="#secao1">Tópico 1</a></li>
+            <li><a href="#secao2">Tópico 2</a></li>
+            <li><a href="#secao3">Tópico 3</a></li>
+            <li><a href="#secao4">Tópico 4</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#conclusao">Conclusão</a></li>
+            <li><a href="#referencias">Refs Bibliográficas</a></li>
+        </ul>
+    </div>
+    
+    
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    
+    <!-- Capa do Livro -->
+    <section id="capa-livro" class="capa-livro">
+        <div class="borda superior"></div>
+        <div class="conteudo-capa">
+            <h1 class="titulo-programa">PROGRAMA DE ATUALIZAÇÃO em fundamentos da</h1>
+            <h1 class="titulo-materia">Matemática PARA ENGENHARIA - NÍVEL 1</h1>
+            <h2 class="subtitulo-professor">Profª MEª Elisabeth Conceição Sena Gonçalves</h2>
+            <h2 class="subtitulo-professor">Profª MEª FlÁvia Cristina Franco de Lima ROSA</h2>
+        </div>
+        <div class="borda inferior"></div>
+    </section>
+    
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    
+    
+    <!-- Seção Introdução -->
+    <section id="introducao" class="introducao">
+        <!-- Barra Superior -->
+        <div class="barra-superior">
+            <h1 class="titulo-barra">UNIDADE 2 | POTENCIAÇÃO, RADICIAÇÃO E NOTAÇÃO CIENTÍFICA</h1>
+        </div>
+    
+        <!-- Conteúdo -->
+        <div class="caixa-texto">
+            <div class="conteudo-centralizado">
+                <h1 class="titulo-introducao">INTRODUÇÃO</h1>
+                <p>
+                    Você já percebeu como algumas expressões numéricas parecem grandes demais, outras pequenas demais,
+                    e algumas nem cabem direito na calculadora? Para lidar com isso, a Matemática oferece ferramentas que
+                    ajudam a simplificar, representar e operar esses números de forma prática e eficiente. Nesta unidade,
+                    vamos retomar três dessas ferramentas fundamentais: a potenciação, a radiciação e a notação científica.
+                </p>
+                <p>
+                    Vamos revisar como funcionam essas operações, quais são suas propriedades mais importantes e
+                    como aplicá-las corretamente na resolução de problemas. A ideia é reforçar o entendimento por meio de
+                    exemplos claros e situações em que essas operações aparecem naturalmente, como no cálculo de áreas,
+                    crescimento populacional, medidas microscópicas ou astronômicas, entre tantas outras situações que
+                    envolvem números muito grandes ou muito pequenos.
+                </p>
+                <p>
+                    Mais do que decorar regras, o objetivo é que você compreenda como essas operações se conectam e
+                    ampliam suas possibilidades de cálculo. Ao dominar a lógica por trás da potência, da raiz e da notação
+                    científica, você ganha mais agilidade, confiança e autonomia para resolver questões matemáticas de
+                    forma mais eficiente e segura.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="secao1" id="secao1">
+    <br>
+        <p style="text-align:center;">
+            <span style="display:inline-block; padding:10px 30px; border:2px solid #9F43BE; border-radius:10px; background-color: #FFF;">
+            \( a^{n} \quad \sqrt[n]{a} \quad a \cdot 10^{n} \)
+            </span>
+        </p>
+        <br>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                1. POTENCIAÇÃO
+            </h1>
+        </div>
+        <p>
+            A <u><strong>potenciação</strong></u> é a operação matemática que representa a multiplicação de fatores iguais, ou seja, quando
+            um número é repetidamente multiplicado por ele mesmo. Em vez de escrever várias vezes o mesmo número
+            multiplicando, utilizamos uma forma mais prática e compacta: a potência. Nessa notação, indicamos
+            quantas vezes o número aparece como fator e qual é esse número que está sendo repetido. Assim,
+            conseguimos expressar de maneira mais simples e organizada situações que envolvem multiplicações
+            extensas com o mesmo valor.
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="display:inline-block; padding:10px 30px; border:2px solid #9F43BE; border-radius:10px; background-color: #FFF;">
+                \( a^{n} = a \cdot a \cdot a \; \cdots \; \cdot a \)
+            </span>
+        </p>
+        <br>
+        
+        <!-- Bloco de Figura Estática -->
+        <section class="bloco-figura tema-verde">
+        
+            <!-- Título -->
+            <h3 class="titulo-figura"><span class="figura"><strong>Figura 1</strong>.</span> Representação de uma potência</h3>
+            <br>
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1762349859/Figura1.1_tsbwo7.png"
+                    alt="">
+            </div>
+        
+            <!-- Fonte -->
+            <p class="fonte-imagem"><strong><i>Fonte</strong>: Elaborada pela autora.</i></p>
+        
+            <!-- Descrição -->
+            <p class="descricao-figura">
+                <strong>Descrição da imagem:</strong>
+                A imagem apresenta a estrutura de uma potência, composta por dois elementos principais: a base e o expoente. A base é o
+                número que será multiplicado por ele mesmo, enquanto o expoente indica quantas vezes essa multiplicação ocorrerá. Por
+                exemplo, em “a elevado a n”, “a” é a base e “n” é o expoente.
+        </section>
+        <br>
+        <p>
+            Clique nas abas a seguir para entender melhor:
+        </p>
+        <br>
+        <div class="tabs-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="tab1">1. BASE</button>
+                <button class="tab-button" data-tab="tab2">2. EXPOENTE</button>
+                <button class="tab-button" data-tab="tab3">3. POTÊNCIA</button>
+            </div>
+        
+            <div id="tab1" class="tab-content active">
+                <strong>1.</strong>
+                <br><br>É o número que está sendo multiplicado por ele mesmo.
+            </div>
+        
+            <div id="tab2" class="tab-content">
+                <strong>2.</strong>
+                <br><br>É o número de vezes em que o número da base é multiplicado.
+            </div>
+        
+            <div id="tab3" class="tab-content">
+                <strong>3.</strong>
+                <br><br>É o resultado da operação.
+            </div>
+        </div>
+        <br>
+        <p>
+            Veja um exemplo a seguir:
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="display:inline-block; padding:10px 30px; border:2px solid #9F43BE; border-radius:10px; background-color: #FFF;">
+                \( 2^{3} = 2 \cdot 2 \cdot 2 = 8 \)
+            </span>
+        </p>
+        <br>
+        <p>
+            Podemos ler o exemplo acima das seguintes maneiras:
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="line-height: 2em; font-size:1.1rem; display:inline-block; padding:10px 30px; border:2px solid #9F43BE; border-radius:10px; background-color: #FFF;">
+                Dois elevado à terceira potência;<br>
+                Dois elevado a três;<br>
+                Dois elevado ao cubo.
+            </span>
+        </p>
+        <br>
+        <p>
+            Veja mais exemplos a seguir:
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="line-height: 2.5em; font-size:1.1rem; display:inline-block; padding:10px 30px; border:2px solid #9F43BE; border-radius:10px; background-color: #FFF;">
+                \( 10^{2} = 10 \cdot 10 = 100 \) <br>
+                \( (-4)^{2} = (-4) \cdot (-4) = 16 \) <br>
+                \( \left( \frac{3}{5} \right)^{4} = \frac{3}{5} \cdot \frac{3}{5} \cdot \frac{3}{5} \cdot \frac{3}{5} = \frac{81}{625}
+                \) <br>
+                \( 0{,}8^{3} = 0{,}8 \cdot 0{,}8 \cdot 0{,}8 = 0{,}512 \)
+            </span>
+        </p>
+        <br>
+        <p>
+            Antes de avançar com os cálculos envolvendo potências, é fundamental observar algumas particularidades que
+            podem alterar completamente o resultado final. Entre elas, destacam-se o uso correto dos parênteses e a aplicação
+            da regra de sinais em potências com base negativa. Esses detalhes, embora sutis, fazem toda a diferença na
+            interpretação e no resultado das expressões. A seguir, vamos analisar essas situações com exemplos práticos.
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="line-height: 2.5em; font-size:1.1rem; display:inline-block; padding:10px 30px; border:2px solid #9F43BE; border-radius:10px; background-color: #FFF;">
+                <b>Os parênteses podem mudar a potência</b><br>
+                \( 5^{2} = 5 \cdot 5 = 25 \) <br>
+                \( (-5)^{2} = (-5) \cdot (-5) = 25 \) <br>
+                \( -5^{2} = -5 \cdot 5 = -25 \)
+            </span>
+        </p>
+        <br>
+        <p class="bloco-regra">
+            <b>Regra de sinais</b><br><br>
+            ▸ Quando a base for negativa e o <b>expoente for um número ímpar</b>, o resultado sempre será
+            <b>negativo.</b><br><br>
+            \( (-7)^{3} = (-7) \cdot (-7) \cdot (-7) = -343 \)<br><br>
+            ▸ Quando a base for negativa e o <b>expoente for um número par</b>, o resultado sempre será
+            <b>positivo.</b><br><br>
+            \( (-2)^{4} = (-2) \cdot (-2) \cdot (-2) \cdot (-2) = 16 \)
+        </p>
+        <br>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                1.1. PROPRIEDADES
+            </h1>
+        </div>
+        <p>
+            A potenciação apresenta um conjunto de propriedades fundamentais que facilitam a resolução de expressões
+            numéricas e algébricas. Compreender essas propriedades é essencial para realizar cálculos de forma mais
+            rápida, eficiente e precisa. Elas permitem simplificar operações, transformar expressões complexas e resolver
+            problemas com maior autonomia. A seguir, destacaremos as principais propriedades da potenciação, que
+            serão aplicadas em diversos contextos ao longo do estudo. Clique nos botões para entender melhor:
+        </p>
+        <br>
+        <!-- Acordeons -->
+        <div class="acordeon-container mobile-scroll">
+            <!-- Primeiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    EXPOENTE IGUAL A ZERO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Quando o expoente é igual a zero e a base é diferente de zero, a potência é igual a
+                        <b>1</b>, ou seja, \( a^{0} = 1 \) para \( a \neq 0 \).
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( 3^{0} = 1 \quad \left( \frac{-1}{7} \right)^{0} = 1 \quad (1{,}22\ldots)^{0} = 1 \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    EXPOENTE UNITÁRIO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Quando o expoente é igual a um, independentemente da base, a potência é igual ao
+                        valor da base, ou seja, \( a^{1} = a \).
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( 5^{1} = 5 \quad \left( \frac{3}{4} \right)^{1} = \frac{3}{4} \quad (-0{,}9)^{1} = -0{,}9 \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Terceiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    PRODUTO DE POTÊNCIAS DE MESMA BASE
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Para efetuar o produto de potências de mesma base, devemos manter a base e somar
+                        os expoentes, ou seja, \( a^{m} \cdot a^{n} =  a^{m+n}\).
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( 5^{2} \cdot 5^{3} = 5^{2+3} = 5^{5} \) <br><br>
+                        \( \left( \frac{1}{2} \right)^{11} \cdot \left( \frac{1}{2} \right)^{8} = \left( \frac{1}{2} \right)^{19} \) <br><br>
+                        \( 9^{5} \cdot 9^{3} \cdot 9 = 9^{5} \cdot 9^{3} \cdot 9^{\color{red}{1}} = 9^{9} \) <br><br>
+                        \( 10^{4} \cdot 10^{-7} = 10^{4+(-7)} = 10^{-3} \) <br><br>
+                        \( 0{,}7^{3} \cdot 0{,}7^{4} = 0{,}7^{7} \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Quarto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    DIVISÃO DE POTÊNCIAS DE MESMA BASE
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Para efetuar a divisão de potências de mesma base, devemos manter a base e subtrair
+                        os expoentes, ou seja, \( a^{m} \div a^{n} = a^{m-n}\).
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( 7^{10} \div 7^{6} = 7^{10-6} = 7^{4} \) <br><br>
+                        \( {1,7}^{5} \div 1,7^{6} = 1,7^{5-6} = 1,7^{-1} \) <br><br>
+                        \( \dfrac{5^{7}}{5^{3}} = 5^{7-3} = 5^{4} \) <br><br>
+                        \( \dfrac{10^{8}}{10^{-3}} = 10^{8 - (-3)} = 10^{11} \) <br><br>
+                        \( \dfrac{x^{8}}{x^{3}} = x^{8-3} = x^{5} \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Quinto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    POTÊNCIA DE POTÊNCIA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Ocorre quando a base de uma potência é outra potência e, nesse caso, multiplicamos
+                        os expoentes, ou seja, \( (a^{m})^{n} = a^{m · n}\).
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( (2^{3})^{5} = 2^{3 \cdot 5} = 2^{15} \) <br><br>
+                        \( ((-0{,}5)^{2})^{3} = (-0{,}5)^{6} \) <br><br>
+                        \( \left[ \left( \dfrac{1}{3} \right)^{5} \right]^{\tfrac{1}{2}} = \left( \dfrac{1}{3} \right)^{\tfrac{5}{2}} \)
+                    </p>
+                </div>
+            </div>
+            <!-- Quinto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    POTÊNCIA DE UM PRODUTO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Ocorre quando temos um produto na base e, nesse caso, o resultado será o produto
+                        das potências de cada fator, ou seja, \( (a \cdot b)^{n} = a^{n} \cdot b^{n} \).
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( (2 \cdot 5)^{3} = 2^{3} \cdot 5^{3} \) <br><br>
+                        \( (2 \cdot 4 \cdot 3)^{4} = 2^{4} \cdot 4^{4} \cdot 3^{4} \) <br><br>
+                        \( (3x)^{2} = (3 \cdot x)^{2} = 3^{2} \cdot x^{2} = 9x^{2} \)
+                    </p>
+                </div>
+            </div>    
+            <!-- Quinto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    POTÊNCIA DE UM QUOCIENTE
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Ocorre quando temos um quociente na base e, nesse caso, o resultado será o
+                        quociente das potências, ou seja, \( (a \div b)^{n} = a^{n} \div b^{n} \).
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( (2 \div 3)^{7} = 2^{7} \div 3^{7} \) <br><br>
+                        \( \left( \dfrac{3}{10} \right)^{2} = \dfrac{3^{2}}{10^{2}} \) <br><br>
+                        \( \left( \dfrac{a}{4} \right)^{3} = \dfrac{a^{3}}{4^{3}} \)
+                    </p>
+                </div>
+            </div>
+            <!-- Quinto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    EXPOENTES NEGATIVOS
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Se o expoente for negativo, podemos inverter seu sinal, desde que a base da potência
+                        também seja invertida, ou seja, \( a^{-n} = \left( \dfrac{1}{a} \right)^{n} \)
+                    </p>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( 3^{-7} = \left( \dfrac{1}{3} \right)^{7} = \dfrac{1}{3^{7}} \) <br><br>
+                        \( 2^{-3} = \dfrac{1}{2^{3}} \) <br><br>
+                        \( \left( \dfrac{3}{4} \right)^{-2} = \left( \dfrac{4}{3} \right)^{2} \) <br><br>
+                        \( \left( \dfrac{-1}{8} \right)^{-3} = \left( \dfrac{-8}{1} \right)^{3} = (-8)^{3} \)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sétimo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    POTÊNCIA COM EXPOENTE RACIONAL
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p style="text-align:center; ">
+                        Quando o expoente for racional, podemos reescrever na forma de um radical, ou seja, \( a^{\frac{m}{n}} = \sqrt[n]{a^m}
+                        \).
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \[\frac{1}{1002} = \sqrt[3]{1001}\]
+                        \[83^2 = \sqrt[3]{82}\]
+                        \[125^{\frac{-4}{3}} = \frac{1}{125^{\frac{4}{3}}} = \frac{1}{\sqrt[3]{1254}}\]
+                    </p>
+                </div>
+            </div>
+        </div>
+        <br>
+    </section>
+    <section class="secao2" id="secao2">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                2. RADICIAÇÃO
+            </h1>
+        </div>
+        <p>
+            A <u><strong>radiciação</strong></u> é a operação matemática utilizada para determinar qual número, ao ser multiplicado por ele
+            mesmo uma certa quantidade de vezes, resulta no valor indicado sob o radical. Em outras palavras, é o
+            processo de encontrar a raiz de um número. Essa operação é considerada inversa à potenciação, pois
+            desfaz o efeito de elevar um número a uma potência.
+        </p>
+
+        <br>
+        
+        <!-- Bloco de Figura Estática -->
+        <section class="bloco-figura tema-usfverde">
+        
+            <!-- Título -->
+            <h3 class="titulo-figura"><span class="figura"><strong>Figura 2</strong>.</span> Estrutura de uma radiciação</h3>
+            <br>
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1762349859/Figura1.2_gbedef.png"
+                    alt="">
+            </div>
+        
+            <!-- Fonte -->
+            <p class="fonte-imagem"><strong><i>Fonte</strong>: Elaborada pela autora.</i></p>
+        
+            <!-- Descrição -->
+            <p class="descricao-figura">
+                <strong>Descrição da imagem:</strong>
+                A imagem ilustra a representação simbólica da raiz de ordem n de um número a. O símbolo que representa a operação de
+                raiz é o radical. O número n, acima do radical, é o índice e o número a, dentro do radical, é o radicando. O índice n
+                indica quantas vezes o número
+                procurado deve ser multiplicado por ele mesmo para obter o número a. A radiciação é a operação inversa da potenciação.
+        </section>
+        <br>
+        <p>
+            Clique nas abas a seguir para entender melhor:
+        </p>
+        <br>
+        <div class="tabs-container tema-verde">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="tab1"><strong>1. ÍNDICE</strong></button>
+                <button class="tab-button" data-tab="tab2"><strong>2. RADICANDO</strong></button>
+            </div>
+        
+            <div id="tab1" class="tab-content active">
+                <strong>1.</strong><br>
+                É quantas vezes o número que estamos procurando deve ser multiplicado por ele
+                mesmo.
+            </div>
+        
+            <div id="tab2" class="tab-content">
+                <strong>2.</strong><br>
+                É o resultado da multiplicação do número que estamos procurando por ele mesmo.
+            </div> 
+        </div>
+        <br>
+        <p>
+            Sempre que um radical aparecer sem nenhum número indicado como índice, entende-se que esse valor é
+            igual a 2. Ou seja, trata-se de uma raiz quadrada, mesmo que o número 2 não esteja explicitamente escrito.
+        </p>
+        <p>
+            Veja um exemplo a seguir:
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="line-height: 2.5em; font-size:1.1rem; display:inline-block; padding:10px 30px; border:2px solid #015A42; border-radius:10px; background-color: #FFF;">
+                \( \sqrt[2]{25} = 5, \quad \text{pois} \quad 5^{2} = 25 \)<br>
+                Podemos ler o exemplo acima como raiz quadrada de 25.
+            </span>
+        </p>
+        <br>
+        <p>
+            De forma geral, temos que a raiz enésima de um número real \({a}\) é o número real \({b}\), tal que
+            \( \sqrt[n]{a} = b\),\(\quad\) se e somente se, \(\quad b^{n} = a\), considerando \({a}\) um número real e \({n}\)
+            um número natural maior ou igual a 2 \( (n \ge 2) \)
+        </p>
+        <p>
+            Vejamos mais alguns exemplos:
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="line-height: 2.5em; font-size:1.1rem; display:inline-block; padding:10px 30px; border:2px solid #015A42; border-radius:10px; background-color: #FFF;">
+                \( \sqrt{81} = 9 \) <br>
+                \( \sqrt[4]{16} = 2 \) <br>
+                \( \sqrt[3]{-8} = -2 \) <br>
+                \( \sqrt[7]{1} = 1 \) <br><br>
+                \( \sqrt{\dfrac{9}{100}} = \dfrac{3}{10} \)<br><br>
+                \( \sqrt[5]{-\dfrac{1}{32}} = -\dfrac{1}{2} \)
+            </span>
+        </p>
+        <br>
+        <p class="paragrafo-recuo">
+            ▸ Quando \({n}\) for um número par, o radicando deverá ser um número positivo,
+            e o resultado será um número positivo. Caso o radicando seja negativo,
+            não haverá resultado real.
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="line-height: 2.5em; font-size:1.1rem; display:inline-block; padding:10px 30px; border:2px solid #015A42; border-radius:10px; background-color: #FFF;">
+                \( \sqrt[4]{16} = 2 \) <br>
+                \( \sqrt[4]{-16} \text{ não se define em } {R}\).
+            </span>
+        </p>
+        <br>
+        
+        <p class="paragrafo-recuo">
+            ▸ Quando \({n}\) for um número ímpar, não haverá restrição quanto ao sinal do radicando, e o
+            resultado terá o mesmo sinal do radicando.
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="line-height: 2.5em; font-size:1.1rem; display:inline-block; padding:10px 30px; border:2px solid #015A42; border-radius:10px; background-color: #FFF;">
+                \( \sqrt[5]{3125} = 5 \) <br>
+                \( \sqrt[3]{-27} = -3 \)
+            </span>
+        </p>
+        <br>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                2.1 PROPRIEDADES
+            </h1>
+        </div>
+        <p>
+            As propriedades da radiciação desempenham um papel importante na simplificação de expressões
+            que envolvem radicais. Elas permitem reescrever cálculos de forma mais prática e eficiente, facilitando
+            tanto a resolução quanto a interpretação dos resultados. A seguir, serão apresentadas algumas dessas
+            propriedades, considerando que e pertencem ao conjunto dos números reais, e que , e são números
+            naturais maiores que 1. Clique nos botões para ver:
+        </p>
+        <br>
+        <!-- Acordeons -->
+        <div class="acordeon-container">
+            <!-- Primeiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-header">
+                    ÍNDICE IGUAL AO EXPOENTE
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-content">
+                    <p>
+                        Quando o índice e o expoente são iguais, podemos eliminá-los, ou seja, \( \sqrt[n]{a^n} = a \). Se n é par então \( \sqrt[n]{a^n} = |a| \).
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( \sqrt{5^2} = 5 \quad {\sqrt[7]{5^7}} = 5 \quad \sqrt{(-6)^2} = 6 \quad \sqrt[3]{(-2)^3} = -2 \)
+                    </p>
+                    <br>
+                    <p style="font-size: 1.2rem;">
+                        <strong>Atenção:</strong>
+                        \( \sqrt[n]{0^n} = 0 \quad\) e \(\quad \sqrt[n]{1^n} = 1 \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-header">
+                    RADICAL DE UM PRODUTO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-content">
+                    <p style="font-size: 1rem;">
+                        Quando temos no radicando uma multiplicação, podemos separar em radicais de
+                        mesmo índice, ou seja, \(\quad {\sqrt[n]{a \cdot b}} = {\sqrt[n]{a}} \cdot {\sqrt[n]{b}} \)
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( \sqrt[3]{5 \cdot 7} = \sqrt[3]{5} \cdot \sqrt[3]{7} \quad\) \(\quad \sqrt{2} \times \sqrt{8} = \sqrt{2 \times 8} = \sqrt{16} = 4 \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Terceiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-header">
+                    RADICAL DE UMA DIVISÃO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-content">
+                    <p style="font-size: 1rem;">
+                        Quando temos no radicando uma divisão e, considerando b diferente de zero, podemos
+                        separar em radicais de mesmo índice, ou seja, \( \sqrt[n]{\dfrac{a}{b}} = \dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} \).
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( \sqrt[4]{\dfrac{16}{81}} = \dfrac{\sqrt[4]{16}}{\sqrt[4]{81}} \quad\) \(\quad \dfrac{\sqrt{50}}{\sqrt{2}} = \sqrt{\dfrac{50}{2}} = \sqrt{25} = 5 \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Quarto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-header">
+                    RADICAL DE UMA POTÊNCIA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-content">
+                    <p style="font-size: 1rem;">
+                        Quando temos uma raiz elevada a um expoente, podemos atribuir esse expoente ao radicando, ou seja,
+                        \( \left( \sqrt[n]{a} \right)^{m} = \sqrt[n]{a^{m}} \).
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( \left( \sqrt[3]{5} \right)^{2} = \sqrt[3]{5^{2}} \quad\) \(\quad \sqrt[4]{2^{3}} = \left( \sqrt[4]{2} \right)^{3} \)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Quinto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-header">
+                    SIMPLIFICAÇÃO DE ÍNDICES DOS RADICAIS
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-content">
+                    <p style="font-size: 1rem;">
+                        Quando temos uma raiz dentro de outra, a simplificação pode ser feita multiplicando os
+                        índices e colocando o radicando em uma só raiz, ou seja,
+                        \(\Large \sqrt[n]{\sqrt[m]{a}} = \sqrt[n \cdot m]{a}\)
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( \sqrt[3]{\sqrt[4]{10}} = \sqrt[12]{10} \quad \)
+                        \(\quad \sqrt[5]{\sqrt{3}} = \sqrt[10]{3} \)
+                    </p>
+                </div>
+            </div>
+            <!-- Quinto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-header">
+                    MUDANÇA DE ÍNDICE
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-content">
+                    <p>
+                        Podemos mudar o índice de um radical, multiplicando ou dividindo o índice e o
+                        expoente do radicando por um mesmo número natural maior que zero, ou seja,
+                        \(\large \sqrt[n]{a^m} = \sqrt[n \times p]{a^{m \times p}} \) e 
+                        \(\large \sqrt[n]{a^m} = \sqrt[\tfrac{n}{p}]{a^{\tfrac{m}{p}}} \).
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \(\large {\sqrt[4]{2^3}} = {\sqrt[4\times2]{2^{3 \times 2}}} = {\sqrt[8]{2^6}}
+                        \quad\quad
+                        \sqrt[10]{5^6} = \sqrt[\frac{10}{2}]{5^{\frac{6}{2}}} = \sqrt[5]{5^3} \)
+                    </p>
+                </div>
+            </div>  
+        </div>
+        <br>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                2.2. SIMPLIFICAÇÃO DE RADICAIS
+            </h1>
+        </div>
+        <p>
+            Quando não sabemos de forma direta o resultado da radiciação ou o resultado não é um número inteiro,
+            podemos simplificar o radical. Neste caso, devemos primeiro decompor o número em fatores primos,
+            depois escrever o número na forma de potência no radical e utilizar as propriedades da radiciação para
+            efetuar a simplificação. Veja alguns exemplos:
+        </p>
+        <br>
+        <div class="fatoracao-container">
+            <span class="fatoracao-bloco">
+        
+                <!-- Exemplo 1 -->
+                <div class="fatoracao-exemplo">
+                    <div class="fatoracao-linha">
+                        <span class="check">✓</span>
+                        \[\sqrt[3]{216} = \sqrt[3]{2^3 \cdot 3^3} = \sqrt[3]{2^3} \cdot \sqrt[3]{3^3} = 2 \cdot 3 = 6\]
+                    </div>
+                   
+                    <div class="fatoracao-img">
+                        <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1762287682/fatoriza%C3%A7%C3%A3o1_lzxmn6.png"
+                            alt="Fatoração exemplo ">
+                    </div>
+                    
+                </div>
+        
+                <!-- Exemplo 2 -->
+                <div class="fatoracao-exemplo">
+                    <div class="fatoracao-linha">
+                        <span class="check">✓</span>
+                        \[\sqrt[3]{54} = \sqrt[3]{2 \cdot 3^3} = \sqrt[3]{2} \cdot \sqrt[3]{3^3} = 3\sqrt[3]{2}\]
+                    </div>
+                    
+                    <div class="fatoracao-img">
+                        <img class="zoomable"
+                            src="https://res.cloudinary.com/di4ria1pf/image/upload/v1762287682/fatoriza%C3%A7%C3%A3o2_cquvcq.png"
+                            alt="Fatoração exemplo ">
+                    </div>
+                </div>
+        
+                <!-- Exemplo 3 -->
+                <div class="fatoracao-exemplo">
+                    <div class="fatoracao-linha">
+                        <span class="check">✓</span>
+                        \[\sqrt{32} = \sqrt{2^2 \cdot 2^2 \cdot 2} = 4\sqrt{2}\]
+                    </div>
+                </div>
+                
+                <div class="fatoracao-img">
+                    <img class="zoomable"
+                        src="https://res.cloudinary.com/di4ria1pf/image/upload/v1762287682/fatoriza%C3%A7%C3%A3o3_zc01ej.png"
+                        alt="Fatoração exemplo ">
+                </div>
+            </span>
+        </div>
+        
+    </section>
+    <section class="secao1" id="secao3">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                3. NOTAÇÃO CIENTÍFICA
+            </h1>
+        </div>
+        <p>
+            A <u><strong>notação científica</strong></u> permite escrever números muito grandes ou muito pequenos usando potências de
+            base 10. Duas de suas principais utilidades são simplificar os cálculos e fornecer uma ideia da ordem de
+            grandeza de um número, que se fosse escrito por extenso, não nos daria essa informação de modo imediato.
+        </p>
+        <p>
+            Um número está expresso em notação científica se está escrito como o produto de dois números reais.
+        </p>
+
+        <br>
+        
+        <!-- Bloco de Figura Estática -->
+        <section class="bloco-figura tema-verde">
+        
+            <!-- Título -->
+            <h3 class="titulo-figura"><span class="figura"><strong>Figura 3</strong>.</span> Componentes da notação científica</h3>
+            <br>
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1762349859/Figura1.3_rsn8ac.png"
+                    alt="">
+            </div>
+            <br>
+            <!-- Fonte -->
+            <p class="fonte-imagem"><strong><i>Fonte</strong>: Elaborada pela autora.</i></p>
+        
+            <!-- Descrição -->
+            <p class="descricao-figura">
+                <strong>Descrição da imagem:</strong>
+                A imagem representa a forma geral da notação científica, utilizada para expressar números muito grandes ou muito
+                pequenos. Nessa estrutura, a mantissa é um número decimal maior ou igual a 1 e menor que 10, enquanto o expoente indica
+                a potência de base
+                10 que será utilizada para ajustar a escala do número. Essa forma de representação facilita cálculos e comparações entre
+                ordens de grandeza.
+        </section>
+        <br>
+        <p>
+            Clique nas abas a seguir para entender melhor:
+        </p>
+
+        <br>
+        <!-- Acordeons -->
+        <div class="acordeon-container">
+            <!-- Primeiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    1. MANTISSA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        <strong>1.</strong><br>
+                        Deverá ser um número que pertence ao intervalo <strong>\( 1 \leq n < 10 \)</strong>
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    2. EXPOENTE
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        <strong>2.</strong><br>
+                        Indicará a ordem de grandeza de um número.
+                    </p>
+                   
+                </div>
+            </div>
+        </div>
+        <br>
+        <p>
+            Veja alguns exemplos a seguir:
+        </p>
+        <br>
+        <p style="text-align:center;">
+            <span class="inline-ajuste" style="display:inline-block;
+                         max-width:600px;
+                         width:90%;
+                         line-height:2.5em;
+                         font-size:1.1rem;
+                         padding:20px 40px;
+                         border:2px solid #9F43BE;
+                         border-radius:10px;
+                         background-color:#FFF;
+                         text-align:center;">
+                \( 65.000 = 6{,}5 \cdot 10^{4} \) <br>
+                \( 123.000.000 = 1{,}23 \cdot 10^{8} \) <br>
+                \( 2.000.000.000 = 2 \cdot 10^{9} \) <br>
+                \( 0{,}001 = 1{,}0 \cdot 10^{-3} = 1 \cdot 10^{-3} \) <br>
+                \( 0{,}00054 = 5{,}4 \cdot 10^{-4} \) <br>
+                \( 0{,}000000123 = 1{,}23 \cdot 10^{-7} \)
+            </span>
+        </p>
+        <br>
+        
+        <p class="paragrafo-recuo">
+            ▸ Quando o valor do número for muito grande, o deslocamento da vírgula será para a esquerda. A
+            ordem de grandeza será positiva indicando a quantidade de posições que a vírgula foi deslocada.
+        </p>
+        <br>
+        <p class="paragrafo-recuo">
+            ▸ Quando o valor do número for muito pequeno, o deslocamento da vírgula será para a direita.
+            A ordem de grandeza será negativa indicando a quantidade de posições que a vírgula foi
+            deslocada.
+        </p>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                3.1 OPERAÇÕES USANDO NOTAÇÃO CIENTÍFICA
+            </h1>
+        </div>
+        <p>
+            Para realizar cálculos com números escritos em notação científica, é essencial aplicar corretamente
+            as propriedades da potenciação. Esses recursos tornam as operações mais simples e organizadas,
+            especialmente ao lidar com números muito grandes ou muito pequenos. Clique nos botões a seguir:
+        </p>
+        <br>
+        <!-- Acordeons -->
+        <div class="acordeon-container">
+            <!-- Primeiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    ADIÇÃO E SUBTRAÇÃO
+
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Para a adição e subtração de números com notação científica, devemos manter
+                        as potências de base 10, quando são iguais, e somar ou subtrair os números
+                        correspondentes às mantissas. Quando as potencias de base 10 não forem iguais
+                        será necessário, primeiramente, fazer a transformação para posteriormente efetuar a
+                        operação desejada.
+                    </p>
+                    <p><strong>Exemplos:</strong></p>
+                    <p>
+                        <strong>I)</strong> Termos com base 10 e exponentes iguais:
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( 2{,}5 \cdot 10^{2} + 3{,}2 \cdot 10^{2} = 5{,}7 \cdot 10^{2} \)<br>
+                        \( 9 \cdot 10^{5} - 2{,}1 \cdot 10^{5} = 6{,}9 \cdot 10^{5} \)<br>
+                        \( 9{,}1 \cdot 10^{-4} + 4{,}3 \cdot 10^{-4} = 13{,}4 \cdot 10^{-4} = 1{,}34 \cdot 10^{-3} \)
+                    </p>
+                    <br>
+                    <p>
+                        <strong>III)</strong> Termos com base 10 e expoentes diferentes:
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \({9 \cdot \textcolor{#1E90FF}1\textcolor{#1E90FF}0^{\textcolor{#1E90FF}4}} + 3 \cdot \textcolor{#FF6347}1\textcolor{#FF6347}0^\textcolor{#FF6347}{5} =
+                        {0{,}9 \cdot 10^{5}} + 3 \cdot 10^{5} =
+                        3{,}9 \cdot 10^{5}\)
+                        <br>
+                        \({4{,}3 \cdot \textcolor{#1E90FF}1\textcolor{#1E90FF}0^\textcolor{#1E90FF}{9}} -
+                        {1{,}9 \cdot \textcolor{#FF6347}1\textcolor{#FF6347}0^{\textcolor{#FF6347}8}} =
+                        {4{,}3 \cdot 10^{9}} -
+                        0{,}19 \cdot 10^{9} =
+                        4{,}11 \cdot 10^{9}\)
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    MULTIPLICAÇÃO E DIVISÃO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Para a multiplicação e divisão de números em notação científica, devemos multiplicar
+                        ou dividir os valores referentes às mantissas e depois operar as potências de base 10.
+                    </p>
+                    <br>
+                    <p style="text-align:center; font-size: 1.2rem;">
+                        \( 2{,}5 \cdot 10^{2} \cdot 3 \cdot 10^{4} = 7{,}5 \cdot 10^{6} \)<br><br>
+                        \( 4 \cdot 10^{8} \cdot 3{,}2 \cdot 10^{4} = 12{,}8 \cdot 10^{12} = 1{,}28 \cdot 10^{13} \)<br><br>
+                        \( (9{,}8 \cdot 10^{2}) \div (2 \cdot 10^{4}) = 4{,}9 \cdot 10^{-2} \)
+                    </p>
+        
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="card-violeta">
+            <p>
+                Assista aos vídeos da unidade para fixar as regras que envolvem a potenciação, a radiciação e a notação
+                científica.
+            </p>
+        </div>
+    </section>
+    <section class="secao2" id="secao4">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                4. EXERCÍCIO COMENTADO
+            </h1>
+        </div>
+        <br>
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>1</strong>. A distância média do Sol a Marte é aproximadamente igual a 227 900 000 <i>km</i>.
+                    Represente o número em notação científica.
+                </p>
+        
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong> A notação científica é uma forma de representar números muito grandes (ou muito pequenos)
+                com um número decimal entre 0 e 10, ou seja, maior do 0 e menor do que 10, multiplicado por uma
+                potência de base 10. Queremos reescrever: 227.900.000 .</p>
+                <br>
+                <p>
+                    <strong>1.</strong> Identificamos o primeiro número significativo (2) e colocamos a vírgula após ele: 2,279.
+                </p>
+                <p>
+                    <strong>2.</strong> Contamos quantas casas a vírgula andou da posição original até ficar depois do primeiro dígito:
+                </p>   
+                <p>
+                    \( 227{.}900{.}000 \;\rightarrow\; 2{,}79 \times 10^{8} \). (foram 8 casas decimais para a esquerda).
+                </p>
+
+                <br>
+                <p><strong>Resposta final:</strong>
+                    \( 227900000 \text{km} = 2{,}279 \times 10^{8} \text{ km} \)
+                </p>
+            </div>
+        </div>
+        
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>2</strong>. A velocidade da luz é aproximadamente 300000 km/s. Represente em notação científica.
+                </p>
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong> A notação científica é usada para representar números grandes (ou muito pequenos) de forma
+                compacta, com um número decimal entre 0 e 10, ou seja, maior do 0 e menor do que 10, multiplicado por
+                uma potência de 10. Vamos reescrever: 300.000.
+                </p>
+                <br>
+                <p>
+                    <strong>1.</strong> 
+                    O primeiro número significativo é o 3. Para transformá-lo em um número decimal entre 0 e 10, escrevemos: 3, 0 .
+                </p>
+                <p>
+                    <strong>2.</strong> 
+                    Contamos quantas casas a vírgula deve andar da posição original até depois do 3: \( 300{.}000 = 3{,}0 \times 10^{5}\).
+                </p>
+                <br>
+                <p><strong>Resposta final:</strong>
+                    \( 300000 \, \text{km/s} = 3 \times 10^{5} \, \text{km/s} \)
+                </p>
+            </div>
+        </div>
+        
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>3</strong>. 
+                    Represente em notação científica a distância em torno da Terra no Equador, com três algarismos
+                    significativos, sabendo que é igual a 40 075 km.
+                </p>
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong>
+                    A notação científica exige:
+                </p>
+                <!-- Parágrafo 1: Checklist com setas -->
+                <div class="paragrafo-checklist">
+                    <p><span class="seta">▸</span>Um número decimal entre 0 e 10</p>
+                    <p><span class="seta">▸</span>Multiplicado por uma potência de base 10</p>
+                    <p><span class="seta">▸</span>Com o número arredondado ao número de casas solicitado (neste caso, três algarismos significativos)</p>
+                </div>
+                <!-- Parágrafo 2: Lista numerada com recuo maior -->
+                <div class="paragrafo-numerado">
+                    <p><strong>1.</strong> Partimos do número: 40.075.</p>
+                    <p><strong>2.</strong> Para deixá-lo com apenas um dígito antes da vírgula: \( 4{,}0075 \times 10^{4} \).</p>
+                    <p><strong>3.</strong> Arredondando para três algarismos significativos: \( 4{,}01 \times 10^{4} \)</p>
+                </div>
+                <p><strong>Resposta final:</strong>
+                    \( 40\,075\,\text{ km} = 4{,}0075 \times 10^{4}\,\text{ km} \approx 4{,}01 \times 10^{4}\,\text{ km} \)
+                </p>
+            </div>
+        </div>
+        
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>4</strong>. 
+                    Um quadrado possui área igual a 121 ² cm . Determine a medida dos lados desse quadrado.
+                </p>
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong> Sabemos que a fórmula da área do quadrado é: \( A = l^{2} \) .
+                <p>
+                    Onde: 
+                </p>
+                
+                <p>
+                    ▸ \({A}\) é a área
+                </p>
+                <p>
+                    ▸ \({l}\) é o lado do quadrado
+                </p>
+                
+                <p>
+                    Substituímos o valor da área:
+                </p>
+                <p style="text-align:center; font-size: 1.2rem;">
+                    \({l}^2 = {121}\)
+                </p>
+                <br>
+                <p>
+                    Para encontrar o valor de \({l}\), aplicamos a raiz quadrada em ambos os lados da equação:
+                </p>
+                <p style="text-align:center; font-size: 1.2rem;">
+                    \( l = \sqrt{121} \)
+                </p>
+                <p style="text-align:center; font-size: 1rem;">
+                    \( l = 11\,\text{cm} \)
+                </p>
+                <br>
+                <p><strong>Resposta:</strong>
+                    Cada lado do quadrado mede 11 cm
+                </p>
+            </div>
+        </div>
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>5</strong>. 
+                    Calcule o volume de um paralelepípedo cujas dimensões são 
+                    \( 10^{2}\,\text{cm},  3 \cdot 10^{2}\,\text{cm},  9\,\text{cm} \)
+                    Dê o resultado em notação científica.
+                </p>
+            </div>
+            <div class="resolucao">
+                <p>
+                    <strong>Resolução:</strong> 
+                    A fórmula para o volume do paralelepípedo é:
+                    <i>V</i> = <i>comprimento x largura x altura.</i> Substituindo as dimensões fornecidas:
+                </p>
+                <br>
+                <p style="text-align:center; font-size: 1rem;">
+                    \( V = 10^{2} \times 3 \cdot 10^{2} \times 9 \)
+                </p>
+                <br>
+                <p>
+                    Convertendo para valores decimais:
+                </p>
+                <p>
+                    \( 10^{2} = 100, 3 \cdot 10^{2} = 300 \)
+                </p>
+                <p>
+                    Agora multiplicamos:
+                </p>
+                <p>
+                    \( V = 100 \times 300 \times 9 = 270.000\,\text{cm}^{3} \)
+                </p>
+                <p>
+                    Agora vamos escrever esse valor em notação científica:
+                </p>
+                <br>
+                <p style="text-align:center; font-size: 1rem;">
+                    \( 270.000 = 2{,}7 \times 10^{5} \)
+                </p>
+                <br>
+                <p><strong>Resposta final:</strong>
+                    \( V = 2{,}7 \times 10^{5}\,\text{cm}^{3} \)
+                </p>
+            </div>
+        </div>
+        <br>
+        
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 19px !important;">
+                Assista aos vídeos abaixo:
+            </h1>
+        </div>
+        <!-- Container dos vídeos -->
+        <div class="container-videos">
+            <div class="video-play-wrapper">
+                <div class="video-play-btn" data-video="" onclick="openVideoModal(this)">
+                    <i class='bx bx-play'></i>
+                </div>
+                <div class="video-play-text">Clique para assistir</div>
+            </div>
+        
+            <div class="video-play-wrapper">
+                <div class="video-play-btn" data-video="" onclick="openVideoModal(this)">
+                    <i class='bx bx-play'></i>
+                </div>
+                <div class="video-play-text">Clique para assistir</div>
+            </div>
+        </div>
+        
+        <!-- Modal com o vídeo -->
+        <div id="videoModal" class="video-modal" onclick="closeVideoModal()">
+            <div class="video-content" onclick="event.stopPropagation()">
+                <i class="bx bxs-x-circle close-btn" onclick="closeVideoModal()"></i>
+                <iframe id="videoIframe" width="800" height="450" src="" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+    <!-- Seção Conclusão -->
+    <section id="conclusao" class="conclusao">
+        <!-- Conteúdo -->
+        <div class="conteudo-conclusao">
+            <div class="caixa-texto">
+                <h1 class="titulo-conclusao">CONCLUSÃO</h1>
+                <p>
+                    Nesta Unidade de Estudos, retomamos três ferramentas matemáticas fundamentais para lidar com
+                    diferentes tipos de grandezas: a potenciação, a radiciação e a notação científica. Revisitamos os conceitos
+                    centrais de cada uma dessas operações, suas representações simbólicas e as principais propriedades
+                    que orientam seu uso correto. Além disso, analisamos como essas operações se relacionam entre si e
+                    como contribuem para tornar os cálculos mais objetivos e eficientes.
+                </p>
+                <p>
+                    Compreender esses conteúdos é essencial para resolver situações que envolvem números muito
+                    grandes ou muito pequenos, simplificar expressões e interpretar dados com maior precisão. A aplicação
+                    das propriedades vistas nesta unidade permite organizar melhor as etapas de resolução, evitando erros
+                    comuns e fortalecendo a lógica matemática.
+                </p>
+                <p>
+                    Ao reforçar esses conhecimentos, você amplia sua autonomia para resolver problemas, interpretar
+                    resultados e aplicar estratégias numéricas em contextos variados, tanto em atividades escolares quanto
+                    em situações cotidianas que exigem raciocínio quantitativo. Esses fundamentos serão importantes também
+                    para o aprofundamento em conteúdos mais avançados que virão nas próximas etapas.
+                </p>
+            </div>
+        </div>
+        <div id="download" class="download-section">
+            <a href="https://drive.google.com/uc?export=download&id=1WENV8MRsfoxwKHJC18ebJYa-A4QCOYRB" class="download-btn">
+                Baixar PDF <i class="fas fa-download"></i> <!-- Ícone de download -->
+            </a>
+        </div>
+    </section>
+    <!-- Seção Referências-->
+    <section id="referencias" class="referencias">
+        <!-- Conteúdo -->
+        <div class="conteudo-referencias">
+            <div class="caixa-texto">
+                <h1 class="titulo-referencias">REFERÊNCIAS</h1>
+    
+                <p>GOUVEIA, R. Potenciação. <strong>Toda Matéria</strong>, 12 jan. 2021. Disponível em:
+                    <a href="https://www.todamateria.com.br/potenciacao/" target="_blank">
+                        https://www.todamateria.com.br/potenciacao/
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>GOUVEIA, R. Radiciação. <strong>Toda Matéria</strong>, 22 nov. 2020. Disponível em:
+                    <a href="https://www.todamateria.com.br/radiciacao/" target="_blank">
+                        https://www.todamateria.com.br/radiciacao/
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>KHAN ACADEMY. <strong>Exemplos de notação científica.</strong> Khan Academy, [s.d.]. Disponível em:
+                    <a href="https://pt.khanacademy.org/math/pre-algebra/pre-algebra-exponents-radicals/pre-algebra-scientific-notation/v/scientific-notation"
+                        target="_blank">
+                        https://pt.khanacademy.org/math/pre-algebra/pre-algebra-exponents-radicals/pre-algebra-scientific-notation/v/scientific-notation
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>KHAN ACADEMY. <strong>Revisão das propriedades da potenciação.</strong> Khan Academy, [s.d.]. Disponível
+                    em:
+                    <a href="https://pt.khanacademy.org/math/pre-algebra/pre-algebra-exponents-radicals/pre-algebra-exponentproperties/a/exponent-properties-review"
+                        target="_blank">
+                        https://pt.khanacademy.org/math/pre-algebra/pre-algebra-exponents-radicals/pre-algebra-exponentproperties/a/exponent-properties-review
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>LUIZ, R. Notação científica. <strong>Brasil Escola</strong>, [s.d.]. Disponível em:
+                    <a href="https://brasilescola.uol.com.br/matematica/notacao-cientifica.htm" target="_blank">
+                        https://brasilescola.uol.com.br/matematica/notacao-cientifica.htm
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>MATEMÁTICA BÁSICA. <strong>Radiciação: propriedades, simplificação e operações.</strong> Matemática
+                        Básica, [s.d.]. Disponível em:
+                    <a href="https://matematicabasica.net/radiciacao/" target="_blank">
+                        https://matematicabasica.net/radiciacao/
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>RIBEIRO, A. G. O que é potenciação? <strong>Brasil Escola</strong>, [s.d.]. Disponível em:
+                    <a href="https://brasilescola.uol.com.br/o-que-e/matematica/o-que-e-potenciacao.htm" target="_blank">
+                        https://brasilescola.uol.com.br/o-que-e/matematica/o-que-e-potenciacao.htm
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>SILVA, L. P. M. Propriedades das potências. <strong>Brasil Escola</strong>, [s.d.]. Disponível em:
+                    <a href="https://brasilescola.uol.com.br/matematica/propriedades-das-potencias.htm" target="_blank">
+                        https://brasilescola.uol.com.br/matematica/propriedades-das-potencias.htm
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+                <p>SÓ MATEMÁTICA. <strong>Potenciação.</strong> Só Matemática, [s.d.]. Disponível em:
+                    <a href="https://www.somatematica.com.br/fundam/potenciacao.php" target="_blank">
+                        https://www.somatematica.com.br/fundam/potenciacao.php
+                    </a>
+                    Acesso em: 17 fev. 2021.
+                </p>
+    
+            </div>
+        </div>
+    </section>
+    <!-- Seção com os créditos e ficha técnica -->
+    <section class="ficha-tecnica">
+        <p>CASA NOSSA SENHORA DA PAZ – AÇÃO SOCIAL FRANCISCANA, PROVÍNCIA FRANCISCANA DA <br>
+            IMACULADA CONCEIÇÃO DO BRASIL – ORDEM DOS FRADES MENORES</p>
+        <br>
+        <p><strong>GESTOR DO CENTRO DE INOVAÇÃO E SOLUÇÕES EDUCACIONAIS - CISE</strong>
+            Franklin Portela Correia</p>
+    
+        <p><strong>COORDENADORA DO PROGRAMA DE ATUALIZAÇÃO</strong>
+            Flávia Cristina Franco de Lima Rosa</p>
+    
+        <p><strong>SUPERVISORA EDUCACIONAL</strong>
+            Juliane Cristine Batista</p>
+    
+        <p><strong>DESIGNER INSTRUCIONAL</strong>
+            Ana Angelica Miranda Ramos</p>
+    
+        <p><strong>PROJETO GRÁFICO</strong>
+            Andréa Calegari<br>
+            Lucas Ichimaru Testa</p>
+    
+        <p><strong>DIAGRAMADORES</strong>
+            Andréa Calegari<br>
+            Lucas Ichimaru Testa</p>
+    
+        <p><strong>DESENVOLVEDOR</strong>
+            Pedro Vinicius Pires de Oliveira Dias</p>
+    
+        <p><strong>PRODUTOR AUDIOVISUAL</strong>
+            Cassio Martins de Carvalho</p>
+    
+        <p><strong>EDIÇÃO DE VÍDEOS</strong>
+            Diogo Lefort Silva<br>
+            Rafael da Silva Oliveira<br>
+            Hugo Henrique Ferreira da Silva</p>
+    
+        <br><br>
+        <p><span class="paragraforeduzido">
+                © 2026 Universidade São Francisco<br>
+                Avenida São Francisco de Assis, 218<br>
+                CEP 12916-900 – Bragança Paulista/SP
+        </p></span>
+    </section>
+    <footer class="footer">
+        <p>Copyright © de Universidade São Francisco</p>
+        <hr class="footer-divider">
+        <span class="fonte-menor">Todos os direitos reservados. Este ebook ou
+            qualquer parte dele não pode ser reproduzido ou usado em quaisquer formas (eletrônico,
+            gravação, fotocópia, distribuição pela Internet ou outros) sem autorização
+            expressa, por escrito, da <strong>Universidade São Francisco.</strong></span>
+    </footer>
+        
+    <script>
+        // Navbar
+            document.querySelector('.menu-toggle').addEventListener('click', () => {
+                const menu = document.querySelector('.navbar ul');
+                const icons = document.querySelectorAll('.menu-toggle i'); // Seleciona ambos os ícones
+
+                menu.classList.toggle('show'); // Alterna a visibilidade do menu
+
+                // Alterna entre o ícone de abrir (menu) e o ícone de fechar (x)
+                icons[0].style.display = icons[0].style.display === 'none' ? 'block' : 'none'; // Mostra ou esconde o ícone de menu
+                icons[1].style.display = icons[1].style.display === 'none' ? 'block' : 'none'; // Mostra ou esconde o ícone de fechar
+            });
+            // Fechar o menu ao clicar em um link
+            const links = document.querySelectorAll('.navbar ul li a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    const menu = document.querySelector('.navbar ul');
+                    const icons = document.querySelectorAll('.menu-toggle i');
+
+                    // Fecha o menu ao clicar no link
+                    menu.classList.remove('show');
+                    icons[0].style.display = 'block'; // Exibe o ícone de menu
+                    icons[1].style.display = 'none'; // Esconde o ícone de fechar
+                });
+            });
+            // Captura o elemento navbar
+            const navbar = document.querySelector('.navbar');
+
+            // Função que altera a opacidade da navbar
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) { // Quando o scroll for maior que 50px
+                    navbar.style.backgroundColor = 'rgba(159, 67, 190, 0.8)'; // Opacidade 80%
+                } else {
+                    navbar.style.backgroundColor = '#9F43BE'; // Cor original sem transparência
+                }
+            });
+
+
+            // Cria o container lightbox
+            const lightbox = document.createElement("div");
+            lightbox.classList.add("lightbox");
+            document.body.appendChild(lightbox);
+
+            let scale = 1; // nível de zoom
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            document.querySelectorAll(".zoomable").forEach(img => {
+                img.addEventListener("click", () => {
+                    const imgClone = document.createElement("img");
+                    imgClone.src = img.src;
+                    imgClone.alt = img.alt;
+                    imgClone.style.objectFit = "contain"; // garante que abre ajustada
+                    imgClone.style.maxWidth = "100%";
+                    imgClone.style.maxHeight = "100%";
+
+                    lightbox.innerHTML = "";
+                    lightbox.appendChild(imgClone);
+                    lightbox.style.display = "flex";
+                    scale = 1;
+                    translateX = translateY = 0;
+                    updateTransform(imgClone);
+
+                    // Mensagem de dica
+                    const hint = document.createElement("div");
+                    hint.classList.add("lightbox-hint");
+                    hint.innerText = "Use a roda do mouse para dar zoom e arraste para mover";
+                    lightbox.appendChild(hint);
+
+                    // Remove a dica após 4s
+                    setTimeout(() => {
+                        if (hint && hint.parentNode) {
+                            hint.remove();
+                        }
+                    }, 4000);
+
+                    // Zoom com scroll
+                    imgClone.addEventListener("wheel", e => {
+                        e.preventDefault();
+                        scale += e.deltaY * -0.001;
+                        scale = Math.min(Math.max(1, scale), 5); // limite de zoom
+                        updateTransform(imgClone);
+                    });
+
+                    // Arrastar imagem
+                    imgClone.addEventListener("mousedown", e => {
+                        isDragging = true;
+                        startX = e.clientX - translateX;
+                        startY = e.clientY - translateY;
+                        lightbox.style.cursor = "grabbing";
+                    });
+
+                    window.addEventListener("mousemove", e => {
+                        if (!isDragging) return;
+                        translateX = e.clientX - startX;
+                        translateY = e.clientY - startY;
+                        updateTransform(imgClone);
+                    });
+
+                    window.addEventListener("mouseup", () => {
+                        isDragging = false;
+                        lightbox.style.cursor = "grab";
+                    });
+                });
+            });
+
+            // Fecha clicando fora da imagem
+            lightbox.addEventListener("click", e => {
+                if (e.target === lightbox) {
+                    lightbox.style.display = "none";
+                }
+            });
+
+            // Função para aplicar zoom + movimento
+            function updateTransform(img) {
+                img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+            }
+            window.MathJax = {
+                    tex: {
+                        inlineMath: [['$', '$'], ['\\(', '\\)']],
+                        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+                    }
+                };
+            // Seleciona apenas os tabs dentro da div "tema-verde"
+            const temaVerdeContainers = document.querySelectorAll(".tabs-container");
+
+            temaVerdeContainers.forEach(container => {
+                const buttons = container.querySelectorAll(".tab-button");
+                const contents = container.querySelectorAll(".tab-content");
+
+                buttons.forEach(button => {
+                    button.addEventListener("click", () => {
+                        // Remove estado ativo anterior apenas dentro deste container
+                        buttons.forEach(btn => btn.classList.remove("active"));
+                        contents.forEach(content => content.classList.remove("active"));
+
+                        // Adiciona novo estado ativo
+                        button.classList.add("active");
+                        const target = container.querySelector(`#${button.dataset.tab}`);
+                        if (target) target.classList.add("active");
+                    });
+                });
+            });
+
+            document.querySelectorAll('.acordeon-header, .acordeon-headerb, .acordeon-headerc, .acordeon-headerd').forEach(header => {
+                    header.addEventListener('click', () => {
+                        const content = header.nextElementSibling;
+                        const isVisible = content.style.display === 'block';
+                        content.style.display = isVisible ? 'none' : 'block';
+                        const icon = header.querySelector('.acordeon-icon');
+                        if (icon) {
+                            icon.classList.toggle('bx-chevron-up', !isVisible);
+                            icon.classList.toggle('bx-chevron-down', isVisible);
+                        }
+                    });
+                });
+                 document.addEventListener("DOMContentLoaded", function () {
+                        const videoModal = document.getElementById('videoModal');
+                        const iframe = document.getElementById('videoIframe');
+
+                        // Função para abrir modal
+                        window.openVideoModal = function (element) {
+                            const videoLink = element.getAttribute("data-video");
+                            iframe.src = videoLink;
+                            videoModal.style.display = "flex";
+                        }
+
+                        // Função para fechar modal
+                        window.closeVideoModal = function () {
+                            iframe.src = "";
+                            videoModal.style.display = "none";
+                        }
+
+                        // Fecha ao clicar fora do conteúdo
+                        videoModal.addEventListener('click', function (event) {
+                            if (event.target === this) {
+                                closeVideoModal();
+                            }
+                        });
+                    });
+    </script>
+</body>
+</html>
